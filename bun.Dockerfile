@@ -7,7 +7,7 @@ RUN bun install
 RUN bun run build:flybun
 RUN export BLOCKLIST_DOWNLOAD_ONLY=true && bun run ./dist/bun.mjs --smol
 
-FROM oven/bun:alpine AS runner
+FROM oven/bun AS runner
 # env vals persist even at run-time: archive.is/QpXp2
 # and overrides fly.toml env values
 # get working dir in order
