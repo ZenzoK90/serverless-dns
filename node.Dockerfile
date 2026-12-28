@@ -1,6 +1,6 @@
-FROM node:20-bookworm-slim AS setup
+FROM node:25-bookworm-slim AS setup
 # git is required if any of the npm packages are git[hub] packages
-RUN apt-get update && apt-get install git -yq --no-install-suggests --no-install-recommends
+RUN apt-get update && apt-get install -y git wget ca-certificates --no-install-suggests --no-install-recommends && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY . .
 # get deps, build, bundle
@@ -14,7 +14,7 @@ RUN export BLOCKLIST_DOWNLOAD_ONLY=true && node ./dist/fly.mjs
 
 # stage 2
 # pin to node25 for native deps (@riaskov/mmap-io via ignoramous fork)
-FROM node:20-bookworm-slim AS runner
+FROM node:25-bookworm-slim AS runner
 
 # env vals persist even at run-time: archive.is/QpXp2
 # and overrides fly.toml env values
@@ -23,7 +23,7 @@ ENV NODE_OPTIONS="--max-old-space-size=200 --heapsnapshot-signal=SIGUSR2"
 # get working dir in order
 WORKDIR /app
 # external deps not bundled by webpack
-RUN npm i @riaskov/mmap-io@github:ignoramous/mmap-io#7f0925b989eac749ced440e51e616dfff4873ecd
+RUN apt-get update && apt-get install -y git python3 make g++ --no-install-suggests --no-install-recommends && rm -rf /var/lib/apt/lists/*
 
 COPY --from=setup /app/dist ./
 COPY --from=setup /app/blocklists__ ./blocklists__
