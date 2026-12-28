@@ -1,6 +1,7 @@
 FROM oven/bun AS setup
 WORKDIR /bun-dir
 COPY . .
+RUN apt-get update && apt-get install -y wget ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN bun install
 # flybun --packages=external to ask bun to not resolve @riaskov/mmap-io (which brings in mapbox among other deps)
 RUN npm run build:flybun
