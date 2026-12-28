@@ -7,7 +7,7 @@ kill_timeout = "15s"
 # swap_size_mb = 152
 
 [build]
-  dockerfile = "bun.Dockerfile"
+  dockerfile = "node.Dockerfile"
 
 [env]
   # offload TLS on to fly-proxy;
@@ -104,4 +104,4 @@ auto_rollback = true
 
 [[vm]]
   size = "shared-cpu-1x"
-  memory = "256mb"
+  memory = "512mb"
