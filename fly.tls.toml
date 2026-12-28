@@ -18,7 +18,6 @@ kill_timeout = "15s"
   DENO_ENV = "production"
   NODE_ENV = "production"
   LOG_LEVEL = "info"
-  CF_DNS_RESOLVER_URL = "https://dns.quad9.net/dns-query"
 
 [experimental]
 auto_rollback = true
