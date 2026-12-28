@@ -154,7 +154,7 @@ jobs:
             --image-label ${{ env.GIT_HEAD }}
             --config fly.tls.toml
             --strategy ${{ env.FLY_DEPLOY_STRAT }}
-            --wait-timeout ${{ env.FLY_DEPLOY_WAIT_SEC }}
+            --wait-timeout 300s
             --auto-confirm
             --no-cache
             "
