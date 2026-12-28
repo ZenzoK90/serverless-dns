@@ -13,6 +13,7 @@ FROM oven/bun AS runner
 # get working dir in order
 WORKDIR /app
 COPY --from=setup /bun-dir/dist ./
+COPY --from=setup /bun-dir/node_modules ./node_modules
 COPY --from=setup /bun-dir/blocklists__ ./blocklists__
 COPY --from=setup /bun-dir/dbip__ ./dbip__
 # @riaskov/mmap-io native is unused in bun as it has built-in mmap support
